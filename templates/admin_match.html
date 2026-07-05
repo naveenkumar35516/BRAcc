@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="card p-4 mx-auto" style="max-width:720px">
+  <h3>Admin - {{ match.title }}</h3>
+  <form id="ball-form">
+    <div class="row g-2">
+      <div class="col-md-4"><input class="form-control" name="batsman" placeholder="Batsman"></div>
+      <div class="col-md-4"><input class="form-control" name="bowler" placeholder="Bowler"></div>
+      <div class="col-md-2"><input class="form-control" name="runs" type="number" placeholder="Runs" value="0"></div>
+      <div class="col-md-2 d-flex align-items-center"><label class="form-check-label ms-2"><input type="checkbox" name="is_wicket"> Wicket</label></div>
+    </div>
+    <div class="mt-3">
+      <input class="form-control" name="notes" placeholder="Notes (optional)">
+    </div>
+    <div class="mt-3 d-flex gap-2">
+      <button class="btn btn-success" type="submit">Add Ball</button>
+      <button class="btn btn-secondary" id="refresh">Refresh Score</button>
+    </div>
+  </form>
+  <div class="mt-4" id="admin-score"></div>
+</div>
+
+<script>
+document.getElementById('ball-form').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const form = e.target;
+  const data = Object.fromEntries(new FormData(form).entries());
+  data.is_wicket = form.querySelector('[name=is_wicket]').checked;
+  const res = await fetch(`/admin/match/{{match.id}}/ball`, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+  if(res.ok) { form.reset(); }
+});
+
+document.getElementById('refresh').addEventListener('click',(e)=>{e.preventDefault(); location.reload();});
+</script>
+
+{% endblock %}

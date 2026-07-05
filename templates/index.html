@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="hero p-4 rounded-4 mb-4">
+  <h1 class="display-5">BRACC — Live Cricket Scoring</h1>
+  <p class="lead">Fast, animated, and beautiful scorecards inspired by Cricbuzz and Stumps Score Box.</p>
+  <a class="btn btn-primary btn-lg" href="/scoreboard">Open Scoreboard</a>
+</div>
+
+<div class="row">
+  {% for match in matches %}
+  <div class="col-md-4">
+    <div class="card mb-3 animated-card">
+      <div class="card-body">
+        <h5 class="card-title">{{match.title}}</h5>
+        <p class="card-text">Teams: {{match.team_a_id}} vs {{match.team_b_id}}</p>
+        <a href="/scoreboard" class="stretched-link">View</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

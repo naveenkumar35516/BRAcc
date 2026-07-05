@@ -1,0 +1,18 @@
+:root{
+  --primary: linear-gradient(90deg,#6cc1ff,#ff6b6b);
+  --bg: #071026;
+  --card: rgba(255,255,255,0.03);
+}
+body{background: radial-gradient(circle at 10% 10%, #06122a 0%, #02040a 100%);color:#e6f7ff}
+.navbar.bg-gradient{background:linear-gradient(90deg,#0ea5e9,#ef4444)}
+.hero{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter:blur(6px)}
+.card{background:var(--card);border:none}
+.animated-card{transition:transform .28s ease, box-shadow .28s ease}
+.animated-card:hover{transform:translateY(-6px);box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+.scoreboard{background:linear-gradient(180deg,#06283d33,#0b122733);padding:20px;border-radius:10px}
+.score{color:#fff}
+.recent-overs{padding:10px;background:rgba(255,255,255,0.03);border-radius:6px}
+
+/* Simple animation for navigating */
+a.btn{transition:transform .16s ease, box-shadow .16s ease}
+a.btn:active{transform:translateY(2px)}

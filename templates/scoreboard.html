@@ -1,0 +1,28 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="scoreboard p-3 rounded-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 id="match-title">{{ match.title if match else 'No Match' }}</h3>
+    <div id="match-status" class="badge bg-info">Live</div>
+  </div>
+  <div class="teams d-flex justify-content-between mb-3">
+    <div class="team text-center">
+      <h4 id="teamA-name">Team A</h4>
+      <div id="teamA-score" class="score display-6">0/0 (0.0)</div>
+    </div>
+    <div class="team text-center">
+      <h4 id="teamB-name">Team B</h4>
+      <div id="teamB-score" class="score display-6">0/0 (0.0)</div>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <h5>Recent Overs</h5>
+    <div id="recent-overs" class="recent-overs">-</div>
+  </div>
+
+</div>
+
+<script src="/static/app.js"></script>
+
+{% endblock %}
