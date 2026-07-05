@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify
-from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_socketio import SocketIO
+from db import db
 import os, json
 
 app = Flask(__name__)
@@ -9,7 +9,7 @@ app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-secret')
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///bracc.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-db = SQLAlchemy(app)
+db.init_app(app)
 
 socketio = SocketIO(app, cors_allowed_origins="*")
 
@@ -122,27 +122,27 @@ def build_scorecard(match_id):
 
 
 def init_db():
-    db.create_all()
-    # add a sample match if none
-    if Match.query.count() == 0:
-        t1 = Team(name='Blue Warriors')
-        t2 = Team(name='Red Strikers')
-        db.session.add_all([t1, t2])
-        db.session.commit()
-        m = Match(team_a_id=t1.id, team_b_id=t2.id, title='Sample Match')
-        db.session.add(m)
-        db.session.commit()
-        # add a sample scorecard JSON for the match
-        import json
-        sample = {
-            "teamA": {"name": t1.name, "runs": 128, "wickets": 5, "overs": "18.4"},
-            "teamB": {"name": t2.name, "runs": 120, "wickets": 7, "overs": "20.0"},
-            "recent_overs": ["6","1","W","0","4","2"],
-            "status": "Live"
-        }
-        sc = Scorecard(match_id=m.id, data=json.dumps(sample))
-        db.session.add(sc)
-        db.session.commit()
+    with app.app_context():
+        db.create_all()
+        # add a sample match if none
+        if Match.query.count() == 0:
+            t1 = Team(name='Blue Warriors')
+            t2 = Team(name='Red Strikers')
+            db.session.add_all([t1, t2])
+            db.session.commit()
+            m = Match(team_a_id=t1.id, team_b_id=t2.id, title='Sample Match')
+            db.session.add(m)
+            db.session.commit()
+            # add a sample scorecard JSON for the match
+            sample = {
+                "teamA": {"name": t1.name, "runs": 128, "wickets": 5, "overs": "18.4"},
+                "teamB": {"name": t2.name, "runs": 120, "wickets": 7, "overs": "20.0"},
+                "recent_overs": ["6","1","W","0","4","2"],
+                "status": "Live"
+            }
+            sc = Scorecard(match_id=m.id, data=json.dumps(sample))
+            db.session.add(sc)
+            db.session.commit()
 
 
 @app.route('/admin/match/<int:match_id>')
